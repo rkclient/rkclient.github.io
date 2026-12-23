@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RK Client — Prywatność</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="pl">
+  <header>
+    <a class="logo" href="index.html"><img src="icon.png" alt=""><b>RK <span>CLIENT</span></b></a>
+    <nav><a href="index.html">Start</a><a class="on" href="privacy.html">Prywatność / Privacy</a><a href="terms.html">Zasady / Terms</a></nav>
+  </header>
+  <main>
+    <div class="lang"><button data-set="pl">Polski</button><button data-set="en">English</button></div>
+
+    <section data-l="pl">
+      <h2>Prywatność</h2>
+      <p class="note">W skrócie: RK Client trzyma Twoje dane na Twoim komputerze. Nie zbieramy haseł, nie śledzimy Cię i nie sprzedajemy danych.</p>
+      <h3>Co zostaje na Twoim komputerze</h3>
+      <ul>
+        <li>Ustawienia launchera, paczki modów, statystyki uruchomień i zrzuty ekranu — w folderze <code>%APPDATA%\RKClient</code>.</li>
+        <li>Konta: nick (offline) albo dane sesji Microsoft potrzebne do uruchomienia gry. Nigdy nie wysyłamy ich do nas.</li>
+      </ul>
+      <h3>Logowanie Microsoft</h3>
+      <ul>
+        <li>Logujesz się na oficjalnej stronie Microsoftu. RK Client nigdy nie widzi Twojego hasła.</li>
+        <li>Po zalogowaniu Microsoft i Mojang wydają token do gry; jest zapisany tylko lokalnie, żeby nie trzeba było logować się za każdym razem.</li>
+      </ul>
+      <h3>Z kim łączy się launcher</h3>
+      <ul>
+        <li><b>Mojang / Microsoft</b> — pobieranie plików gry i logowanie.</li>
+        <li><b>Fabric</b> — pobieranie loadera modów.</li>
+        <li><b>Modrinth</b> — wyszukiwanie i pobieranie modów oraz paczek.</li>
+        <li><b>Adoptium</b> — pobranie Javy, jeśli jej brakuje.</li>
+        <li><b>Serwery, które sam dodasz</b> — sprawdzanie ich statusu (jak lista serwerów w grze).</li>
+      </ul>
+      <h3>Serwer RK (opcjonalnie)</h3>
+      <p>Jeśli w Ustawieniach wpiszesz adres serwera RK, gra co minutę wysyła na niego <b>tylko</b>: Twój nick, UUID i wybraną pelerynę — po to, żeby inni gracze RK widzieli Twój znak RK na liście graczy i pelerynę. Bez wpisanego adresu nic nie jest wysyłane. Możesz to wyłączyć w każdej chwili, usuwając adres.</p>
+      <h3>Usunięcie danych</h3>
+      <p>Odinstaluj RK Client i usuń folder <code>%APPDATA%\RKClient</code>.</p>
+    </section>
+
+    <section data-l="en">
+      <h2>Privacy</h2>
+      <p class="note">In short: RK Client keeps your data on your computer. We don't collect passwords, don't track you and don't sell data.</p>
+      <h3>What stays on your computer</h3>
+      <ul>
+        <li>Launcher settings, modpacks, launch statistics and screenshots — in <code>%APPDATA%\RKClient</code>.</li>
+        <li>Accounts: your name (offline) or the Microsoft session data needed to start the game. It is never sent to us.</li>
+      </ul>
+      <h3>Microsoft sign-in</h3>
+      <ul>
+        <li>You sign in on the official Microsoft website. RK Client never sees your password.</li>
+        <li>After sign-in, Microsoft and Mojang issue a game token; it is stored only locally so you don't have to sign in every time.</li>
+      </ul>
+      <h3>Who the launcher connects to</h3>
+      <ul>
+        <li><b>Mojang / Microsoft</b> — game files and sign-in.</li>
+        <li><b>Fabric</b> — the mod loader.</li>
+        <li><b>Modrinth</b> — searching and downloading mods and packs.</li>
+        <li><b>Adoptium</b> — downloading Java if it is missing.</li>
+        <li><b>Servers you add yourself</b> — checking their status (like the in-game server list).</li>
+      </ul>
+      <h3>RK server (optional)</h3>
+      <p>If you enter an RK server address in Settings, the game sends it <b>only</b> your name, UUID and chosen cape once a minute — so other RK players can see your RK mark in the player list and your cape. Without an address, nothing is sent. Remove the address any time to turn it off.</p>
+      <h3>Deleting your data</h3>
+      <p>Uninstall RK Client and delete the <code>%APPDATA%\RKClient</code> folder.</p>
+    </section>
+  </main>
+  <footer>RK Client · NOXIKPL</footer>
+  <script src="lang.js"></script>
+</body>
+</html>

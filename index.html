@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RK Client – pobierz</title>
+<meta name="description" content="RK Client to darmowy launcher do Minecrafta: paczki modów, własny HUD, peleryny, wizualia i FPS Boost. Pobierz na Windows.">
+<meta property="og:title" content="RK Client – launcher do Minecrafta">
+<meta property="og:description" content="Paczki modów, własny HUD, peleryny i FPS Boost. Za darmo na Windows.">
+<meta property="og:image" content="https://noxikpl.github.io/rkclient/img/podglad.jpg">
+<link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:dark;--bg:#0a0506;--ink:#f7eeee;--soft:#c9b6b9;--line:#33191b;--hot:#ff3b2f;--amber:#ff9a2e;--grad:linear-gradient(100deg,#ff2d3a,#ff5a1f 55%,#ff9a2e);--big:'Segoe UI Black','Arial Black','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Segoe UI',system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--amber)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.in{width:min(1200px,100% - 40px);margin-inline:auto}
+header{position:sticky;top:0;z-index:5;background:#0a0506f2;border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:8px;min-height:68px}
+.logo{display:flex;align-items:center;gap:11px;margin-right:auto;color:var(--ink);text-decoration:none;font:900 20px var(--big)}
+.logo img{width:40px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;color:var(--soft);text-decoration:none;font-weight:600}
+nav a:hover{color:#fff}
+h1,h2{font-family:var(--big);font-weight:900;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,68px)}
+h2{font-size:clamp(29px,3.8vw,44px)}
+h3{margin:0 0 4px;font-size:20px}
+p{margin:0;max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:62px;padding:0 32px;border-radius:15px;background:var(--grad);color:#1a0503;font:900 19px var(--big);text-decoration:none;transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.btn svg{width:23px;flex:none}
+.meta{color:var(--soft);font-size:15px}
+.hero{background:radial-gradient(75% 85% at 78% 0,#8c1c17,#3a0d0d 45%,transparent 78%);overflow:hidden}
+.hero .in{padding-top:clamp(44px,6vw,84px);display:grid;gap:22px;justify-items:center;text-align:center}
+.hero p{font-size:19px;color:#ecd9da}
+.shot{border:1px solid #57282a;border-radius:16px;box-shadow:0 26px 70px #000b}
+.hero .shot{margin-top:22px;border-radius:16px 16px 0 0;border-bottom:0;width:100%;max-width:1080px}
+section{padding-block:clamp(56px,7vw,100px)}
+.plus{background:#ff4a26;color:#1a0503}
+.plus h2{margin-bottom:34px}
+.plus ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 44px}
+.plus li{border-top:3px solid #1a0503;padding-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,60px);align-items:center}
+.row+.row{margin-top:clamp(56px,7vw,100px)}
+.row:nth-child(even){grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
+.row:nth-child(even) .txt{order:2}
+.txt{display:grid;gap:14px}.txt p{color:var(--soft)}
+kbd{background:#2a1416;border:1px solid #57282a;border-bottom-width:3px;border-radius:7px;padding:2px 9px;font:600 15px 'Segoe UI',sans-serif;color:#fff;white-space:nowrap}
+.get{background:linear-gradient(#1d0909,#3a0d0d)}
+.get .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5vw,70px)}
+.get .a{display:grid;gap:20px;align-content:start;justify-items:start}
+ol{margin:0;padding-left:24px;display:grid;gap:16px}
+ol::marker,li::marker{font-weight:700;color:var(--amber)}
+details{border-top:1px solid #57282a;width:100%}
+summary{cursor:pointer;padding:13px 0;font-weight:600}
+details p{padding-bottom:14px;color:var(--soft)}
+code{overflow-wrap:anywhere;font-size:14px}
+footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--soft);font-size:14px}
+footer .in{display:grid;gap:10px}footer p{max-width:90ch}
+@media(max-width:820px){.plus ul{grid-template-columns:repeat(2,minmax(0,1fr))}.row,.row:nth-child(even),.get .in{grid-template-columns:minmax(0,1fr)}.row:nth-child(even) .txt{order:0}}
+@media(max-width:560px){nav a:not(.k){display:none}.plus ul{grid-template-columns:minmax(0,1fr)}.btn{width:100%;padding:0 18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="logo" href="#top"><img src="icon.png" alt="">RK Client</a>
+  <nav><a href="#plusy">Plusy</a><a href="#screeny">Screeny</a><a class="k" href="#pobierz">Pobierz</a></nav>
+</div></header>
+<main id="top">
+<div class="hero"><div class="in">
+  <h1>Minecraft po Twojemu</h1>
+  <p>RK Client to darmowy launcher z paczkami modów, własnym HUD-em, pelerynami i ustawieniami FPS dobranymi do Twojego komputera.</p>
+  <a class="btn" data-dl href="https://github.com/NoxikPL/rkclient/releases/latest/download/RK-Client-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>Pobierz na Windows</a>
+  <p class="meta">Wersja 1.0.0, 124 MB</p>
+  <img class="shot" src="img/home.webp" width="1920" height="1203" alt="Ekran startowy RK Client z przyciskiem Graj">
+</div></div>
+
+<section class="plus" id="plusy"><div class="in">
+  <h2>Co daje RK Client</h2>
+  <ul>
+    <li><h3>Więcej płynności</h3><p>Dobiera RAM i ustawienia do komputera, a mody na wydajność instaluje za Ciebie.</p></li>
+    <li><h3>Porządek w modach</h3><p>Każda paczka ma własną wersję gry, mody i ustawienia. Nic się nie miesza.</p></li>
+    <li><h3>HUD pod Ciebie</h3><p>12 elementów, m.in. FPS, CPS, klawisze i zbroja. Ustawiasz je myszką w grze.</p></li>
+    <li><h3>Darmowe peleryny</h3><p>Cztery gotowe wzory albo peleryna we własnych kolorach.</p></li>
+    <li><h3>Modrinth w środku</h3><p>Szukasz i instalujesz mody oraz całe paczki bez wychodzenia z launchera.</p></li>
+    <li><h3>Sześć języków</h3><p>Polski, angielski, niemiecki, hiszpański, francuski i ukraiński.</p></li>
+  </ul>
+</div></section>
+
+<section id="screeny"><div class="in">
+  <div class="row"><div class="txt"><h2>Osobna paczka na każdy styl gry</h2><p>Jedna do PvP, druga na survival, trzecia do budowania. Wyeksportujesz je do pliku .mrpack i wyślesz znajomym.</p></div><img class="shot" loading="lazy" src="img/library.webp" width="1920" height="1203" alt="Biblioteka z trzema paczkami modów"></div>
+  <div class="row"><div class="txt"><h2>HUD, który sam układasz</h2><p>Włączasz to, czego potrzebujesz, i zmieniasz kolory oraz rozmiar.</p><p><kbd>Prawy Shift</kbd> menu &nbsp; <kbd>H</kbd> edytor HUD &nbsp; <kbd>C</kbd> zoom</p></div><img class="shot" loading="lazy" src="img/config.webp" width="1920" height="1203" alt="Ustawienia elementów HUD"></div>
+  <div class="row"><div class="txt"><h2>Peleryna w Twoich kolorach</h2><p>Wybierz gotowy wzór, dwa własne kolory albo obrazek. Zmiana działa od razu, nawet przy włączonej grze.</p></div><img class="shot" loading="lazy" src="img/cosmetics.webp" width="1920" height="1203" alt="Wybór peleryny w RK Client"></div>
+  <div class="row"><div class="txt"><h2>Efekty przy skoku i uderzeniu</h2><p>Kręgi, czapka, ślady i iskry. Każdy efekt włączasz i wyłączasz osobno.</p></div><img class="shot" loading="lazy" src="img/visuals.webp" width="1920" height="1203" alt="Lista efektów wizualnych"></div>
+  <div class="row"><div class="txt"><h2>FPS Boost w dwóch kliknięciach</h2><p>Launcher dopasuje ustawienia i pobierze m.in. Sodium, Lithium i FerriteCore.</p></div><img class="shot" loading="lazy" src="img/boost.webp" width="1492" height="493" alt="Ekran FPS Boost"></div>
+</div></section>
+
+<section class="get" id="pobierz"><div class="in">
+  <div class="a"><h2>Pobierz RK Client</h2><p>Wersja 1.0.0 na Windows, 124 MB.</p>
+    <a class="btn" data-dl href="https://github.com/NoxikPL/rkclient/releases/latest/download/RK-Client-Setup.exe">Pobierz instalator</a>
+    <details><summary>Windows pokazuje ostrzeżenie. Dlaczego?</summary><p>Instalator nie ma jeszcze płatnego podpisu cyfrowego, więc SmartScreen może go nie rozpoznać. Uruchamiaj tylko plik pobrany z tej strony. Możesz porównać jego sumę kontrolną z podaną niżej.</p></details>
+    <details><summary>Suma kontrolna SHA-256</summary><p><code>f55e6f9f5140af68046a83a347b44e967a3006e5dbbe4066724958337eb6cf96</code></p></details>
+  </div>
+  <ol>
+    <li><h3>Uruchom instalator</h3><p>Wybierz folder i poczekaj, aż launcher się otworzy.</p></li>
+    <li><h3>Dodaj konto</h3><p>Do gry potrzebujesz legalnej kopii Minecraft: Java Edition. W wersji 1.0.0 działa tryb offline; logowanie Microsoft wymaga własnego ID aplikacji Azure wpisanego w Ustawieniach.</p></li>
+    <li><h3>Kliknij Graj</h3><p>Launcher pobierze pliki gry, a jeśli trzeba, także Javę. Menu, HUD i wizualia RK działają w wersji 1.21.11.</p></li>
+  </ol>
+</div></section>
+</main>
+<footer><div class="in">
+  <p>RK Client, stworzony przez NOXIKPL. <a href="privacy.html">Prywatność</a> i <a href="terms.html">zasady</a>.</p>
+  <p>RK Client nie jest oficjalnym produktem Minecraft. Nie jest zatwierdzony przez Mojang ani Microsoft ani z nimi powiązany.</p>
+</div></footer>
+</body>
+</html>
