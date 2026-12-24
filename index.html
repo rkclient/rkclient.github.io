@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RK Client – pobierz</title>
-<meta name="description" content="RK Client to darmowy launcher do Minecrafta: paczki modów, własny HUD, peleryny, wizualia i FPS Boost. Pobierz na Windows.">
+<meta name="description" content="RK Client to darmowy launcher do Minecrafta: paczki modów, własny HUD, peleryny, wizualia i FPS Boost. Pobierz na Windows i macOS.">
 <meta property="og:title" content="RK Client – launcher do Minecrafta">
-<meta property="og:description" content="Paczki modów, własny HUD, peleryny i FPS Boost. Za darmo na Windows.">
+<meta property="og:description" content="Paczki modów, własny HUD, peleryny i FPS Boost. Za darmo na Windows i macOS.">
 <meta property="og:image" content="https://rkclient.github.io/img/podglad.jpg">
 <link rel="icon" href="icon.png">
 <style>
@@ -63,6 +63,7 @@ footer .in{display:grid;gap:10px}footer p{max-width:90ch}
 @media(max-width:820px){.plus ul{grid-template-columns:repeat(2,minmax(0,1fr))}.row,.row:nth-child(even),.get .in{grid-template-columns:minmax(0,1fr)}.row:nth-child(even) .txt{order:0}}
 @media(max-width:560px){nav a:not(.k){display:none}.plus ul{grid-template-columns:minmax(0,1fr)}.btn{width:100%;padding:0 18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.get .btn+.btn{margin-top:10px}.b2{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px var(--line)}.os{margin-top:28px;scroll-margin-top:90px}.get .a h3{margin-bottom:10px}.nota{font-size:14px;color:var(--soft);margin:12px 0}.meta a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -75,7 +76,7 @@ footer .in{display:grid;gap:10px}footer p{max-width:90ch}
   <h1>Minecraft po Twojemu</h1>
   <p>RK Client to darmowy launcher z paczkami modów, własnym HUD-em, pelerynami i ustawieniami FPS dobranymi do Twojego komputera.</p>
   <a class="btn" data-dl href="https://github.com/rkclient/rkclient.github.io/releases/latest/download/RK-Client-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>Pobierz na Windows</a>
-  <p class="meta">Wersja 1.0.0, 124 MB</p>
+  <p class="meta">Wersja 1.0.0, 124 MB. Masz Maca? <a href="#mac">Pobierz na macOS</a></p>
   <img class="shot" src="img/home.webp" width="1920" height="1203" alt="Ekran startowy RK Client z przyciskiem Graj">
 </div></div>
 
@@ -100,13 +101,19 @@ footer .in{display:grid;gap:10px}footer p{max-width:90ch}
 </div></section>
 
 <section class="get" id="pobierz"><div class="in">
-  <div class="a"><h2>Pobierz RK Client</h2><p>Wersja 1.0.0 na Windows, 124 MB.</p>
-    <a class="btn" data-dl href="https://github.com/rkclient/rkclient.github.io/releases/latest/download/RK-Client-Setup.exe">Pobierz instalator</a>
+  <div class="a"><h2>Pobierz RK Client</h2><p>Wersja 1.0.0, za darmo.</p>
+    <h3>Windows</h3>
+    <a class="btn" data-dl href="https://github.com/rkclient/rkclient.github.io/releases/latest/download/RK-Client-Setup.exe">Pobierz na Windows</a>
+    <h3 id="mac" class="os">macOS (wersja testowa)</h3>
+    <a class="btn" href="https://github.com/rkclient/rkclient.github.io/releases/latest/download/RK-Client-Mac-Apple.dmg">Mac z chipem Apple</a>
+    <a class="btn b2" href="https://github.com/rkclient/rkclient.github.io/releases/latest/download/RK-Client-Mac-Intel.dmg">Mac z procesorem Intel</a>
+    <p class="nota">Chip Apple to M1 i nowsze. Swój sprawdzisz tak: jabłko w rogu ekranu, potem „Ten Mac”.</p>
+    <details><summary>Jak otworzyć RK Client na Macu?</summary><p>Otwórz pobrany plik i przeciągnij RK Client do folderu Aplikacje. Aplikacja nie ma jeszcze płatnego podpisu Apple, więc przy pierwszym uruchomieniu macOS ją zatrzyma. Wejdź wtedy w Ustawienia systemowe, Prywatność i ochrona, i przy RK Client kliknij „Otwórz mimo to”. Rób to tylko z plikiem pobranym z tej strony.</p></details>
     <details><summary>Windows pokazuje ostrzeżenie. Dlaczego?</summary><p>Instalator nie ma jeszcze płatnego podpisu cyfrowego, więc SmartScreen może go nie rozpoznać. Uruchamiaj tylko plik pobrany z tej strony. Możesz porównać jego sumę kontrolną z podaną niżej.</p></details>
-    <details><summary>Suma kontrolna SHA-256</summary><p><code>f55e6f9f5140af68046a83a347b44e967a3006e5dbbe4066724958337eb6cf96</code></p></details>
+    <details><summary>Sumy kontrolne SHA-256</summary><p>Windows<br><code>f55e6f9f5140af68046a83a347b44e967a3006e5dbbe4066724958337eb6cf96</code></p><p>Mac Apple<br><code>7f96f4fbbb203c5fa9724301cb7b406f7e52cb2ee0a60aac21e0c4918655d9bb</code></p><p>Mac Intel<br><code>994d88b716abc0819196e7673932f62d23b792755bc3db7b1722450ea747ec5d</code></p></details>
   </div>
   <ol>
-    <li><h3>Uruchom instalator</h3><p>Wybierz folder i poczekaj, aż launcher się otworzy.</p></li>
+    <li><h3>Zainstaluj</h3><p>Windows: uruchom instalator i wybierz folder. Mac: przeciągnij RK Client do Aplikacji.</p></li>
     <li><h3>Dodaj konto</h3><p>Do gry potrzebujesz legalnej kopii Minecraft: Java Edition. W wersji 1.0.0 działa tryb offline; logowanie Microsoft wymaga własnego ID aplikacji Azure wpisanego w Ustawieniach.</p></li>
     <li><h3>Kliknij Graj</h3><p>Launcher pobierze pliki gry, a jeśli trzeba, także Javę. Menu, HUD i wizualia RK działają w wersji 1.21.11.</p></li>
   </ol>
