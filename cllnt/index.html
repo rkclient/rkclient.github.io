@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>RK CLLNT – pobierz</title><link rel="icon" href="img/icon.png">
+<style>
+:root{color-scheme:dark;--grad:linear-gradient(100deg,#ff2d3a,#ff5a1f 55%,#ff9a2e);--big:'Segoe UI Black','Arial Black',sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(90% 70% at 70% 0,#7a1814,#2c0a0b 50%,#0a0506);background-attachment:fixed;color:#f7eeee;font:18px/1.55 'Segoe UI',sans-serif;padding:0 20px 190px;overflow-x:hidden}
+main{width:min(860px,100%);margin:0 auto;padding-top:clamp(28px,6vh,80px);text-align:center}
+section{display:grid;gap:18px;justify-items:center}
+h1,h2{font-family:var(--big);line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(44px,9vw,92px)}h2{font-size:clamp(28px,5vw,44px)}p{margin:0;max-width:58ch}
+button,.btn{font:900 19px var(--big);min-height:56px;padding:0 28px;border:0;border-radius:14px;background:var(--grad);color:#1a0503;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:disabled{filter:grayscale(1) brightness(.6);cursor:not-allowed}button.g{background:#3a1a1b;color:#fff}
+input[type=text]{font:700 26px Consolas,monospace;text-align:center;width:min(440px,100%);min-height:60px;border-radius:14px;border:2px solid #7a2b27;background:#120708;color:#fff}
+input[type=range]{width:min(620px,100%);height:44px;accent-color:#ff5a1f}
+canvas{width:100%;height:auto;border-radius:14px;display:block}
+.msg{min-height:1.6em;font-weight:700;color:#ffb27a}.score{font:900 clamp(54px,10vw,96px)/1 var(--big);color:#ff5a1f}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.bar{width:100%;height:34px;border-radius:17px;background:#120708;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--grad)}
+#c{width:min(100%,calc((100vh - 390px)*1.777));min-width:min(100%,420px)}#top{margin-inline:auto;font-weight:700;color:#d9c3c5;margin-bottom:22px}
+#run{position:relative;width:100%;height:320px;border:2px dashed #7a2b27;border-radius:16px}
+#run label{position:absolute;left:36%;top:42%;display:flex;gap:12px;align-items:center;background:#f7eeee;color:#222;border-radius:8px;padding:14px 20px;cursor:pointer;white-space:nowrap}#run input{width:24px;height:24px}
+#sp{position:fixed;left:0;right:0;bottom:0;background:#0a0506;border-top:1px solid #57282a;padding:8px 16px;z-index:9}#sp>div{max-width:860px;margin:auto}
+#sp small{display:block;text-align:center;color:#bfa9ab;font-size:13px;padding-top:4px}#sp a{color:#ff9a2e}
+#sp iframe{color-scheme:light;border-radius:14px;display:block}
+#sp.hot{outline:6px solid #ff5a1f}
+</style></head>
+<body><main>
+<p id="top" hidden></p>
+<section id="s0"><h1>RK CLLNT</h1><p>Najszybszy klient na świecie. Pobieranie zajmie tylko chwilkę.</p><button id="go">Pobierz RK CLLNT</button><p style="color:#d9c3c5">Włącz dźwięk.</p></section>
+<section id="ad" hidden><canvas id="c" width="1280" height="720"></canvas><p class="msg" id="adm"></p><button id="skip" disabled>Pomiń reklamę</button></section>
+<section id="cap" hidden><h2>Udowodnij, że nie jesteś botem</h2><p>Przepisz 8 znaków z obrazka. Wielkość liter ma znaczenie.</p><canvas id="k" width="860" height="330"></canvas><input type="text" id="ki" aria-label="Znaki z obrazka" autocomplete="off" spellcheck="false"><div class="score" id="ks">?/8</div><p class="msg" id="km"></p><button id="kb">Sprawdź</button></section>
+<section id="aud" hidden><h2>Posłuchaj i napisz, co słyszysz</h2><p>Nagranie jest bardzo wyraźne. Naprawdę.</p><div class="row"><button class="g" id="ap">Odtwórz nagranie</button></div><input type="text" id="ai" aria-label="Co słyszysz" autocomplete="off"><div class="score" id="as">?/3</div><p class="msg" id="am"></p><button id="ab">Sprawdź</button></section>
+<section id="sli" hidden><h2 id="sh"></h2><p>Suwak jest sprawny. To Ty masz problem.</p><div class="score" id="sv">0</div><input type="range" id="sr" min="0" max="7000" value="0" aria-label="Liczba FPS"><p class="msg" id="sm"></p><button id="sb">Zatwierdź</button></section>
+<section id="bot" hidden><h2>Ostatni krok: zaznacz pole</h2><div id="run"><label><input type="checkbox" id="chk"> Nie jestem robotem</label></div><p class="msg" id="bm"></p></section>
+<section id="dl" hidden><h2>Pobieranie RK CLLNT</h2><div class="score" id="dp">0%</div><div class="bar"><i id="di"></i></div><p class="msg" id="dm"></p></section>
+<section id="end" hidden><h2>To był żart. Nic się nie pobrało.</h2><p id="et"></p><p>RK CLLNT nie istnieje. Prawdziwy RK Client pobierzesz jednym kliknięciem, bez CAPTCHA i bez czekania.</p><a class="btn" href="https://rkclient.github.io/">Przejdź do prawdziwego RK Client</a><p id="zh" style="color:#d9c3c5">Nagranie nie znaczyło nic. To losowe robocie dźwięki.</p></section>
+</main>
+<div id="sp"><div><div id="em"></div><small>Strona-żart, niczego nie instaluje. <a href="https://rkclient.github.io/">Mam dość, chcę normalną stronę</a></small></div></div>
+<script src="reklama.js"></script>
+<script>{
+const $ = i => document.getElementById(i), FAST = new URLSearchParams(location.search).has('szybko');
+const wait = s => new Promise(r => setTimeout(r, s * 1000 / (FAST ? 10 : 1))), rnd = a => a[Math.floor(Math.random() * a.length)], x = $('c').getContext('2d');
+const steps = ['ad', 'cap', 'aud', 'sli', 'bot', 'dl']; let start = 0, sp = null, playing = false, want = false, last = 0;
+const show = id => { document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== id); const n = steps.indexOf(id); $('top').hidden = n < 0; $('top').textContent = `Krok ${n + 1} z ${n < 3 ? 3 : n + 1}`; scrollTo(0, 0); };
+
+/* muzyka: oficjalny odtwarzacz Spotify, w kolko */
+window.onSpotifyIframeApiReady = api => api.createController($('em'), { uri: 'spotify:album:79E3B4GMXwc2777xIooVeM', width: '100%', height: 80 }, c => {
+  sp = c; c.addListener('playback_update', e => { const d = e.data; if (!d.isPaused && d.position > 0) { playing = true; last = Date.now(); window.__pos = d.position; } });
+});
+
+// podglad dla niezalogowanych trwa 30 s, wiec po ciszy puszczamy utwor od nowa
+setInterval(() => { if (want && playing && Date.now() - last > 3000) { last = Date.now(); window.__re = (window.__re || 0) + 1; sp.play(); } }, 1000);
+
+/* reklama */
+async function ad(id, line) {
+  show(id); $('skip').disabled = true; await RKAd.load; const t0 = performance.now(), D = FAST ? 3 : RKAd.D; let ok = false, moves = 0;
+  const run = new Promise(done => { $('skip').onclick = () => { if (!ok) return; if (moves++ < 4) { $('skip').style.transform = `translate(${rnd([-240, -160, 160, 240]) * Math.min(1, innerWidth / 900)}px,${rnd([-60, 0, 40])}px)`; $('adm').textContent = rnd(['Prawie!', 'Za wolno.', 'Tu już nie ma przycisku.', 'Spróbuj jeszcze raz.']); } else done(); };
+    setTimeout(done, D * 1000 + 20000 / (FAST ? 10 : 1)); });
+  (function f() { const t = (performance.now() - t0) / 1000; if ($('ad').hidden) return; RKAd.draw(x, Math.min(t, RKAd.D - .8), ['RK', 'CLLNT']);
+    if (!ok) { const l = Math.ceil(D - t); if (l > 0) $('adm').textContent = `${line} Pominiesz ją za ${l} s.`; else { ok = true; $('skip').disabled = false; $('adm').textContent = 'Możesz już pominąć reklamę, która się skończyła.'; } }
+    requestAnimationFrame(f); })();
+  await run; $('skip').style.transform = '';
+}
+$('go').onclick = async () => {
+  start = Date.now(); $('go').disabled = true; $('go').textContent = 'Ładuję muzykę…';
+  if (sp) { want = true; sp.play(); }
+  for (let i = 0; i < 50 && !playing; i++) await new Promise(r => setTimeout(r, 100));
+  if (!playing && sp) { $('sp').classList.add('hot'); $('go').textContent = 'Kliknij ▶ na dole, bez muzyki nie puszczę'; for (let i = 0; i < 200 && !playing; i++) await new Promise(r => setTimeout(r, 100)); $('sp').classList.remove('hot'); }
+  await ad('ad', 'Najpierw krótka reklama.'); cap();
+};
+
+/* CAPTCHA */
+const AB = 'ABCDEFGHJKLMNPQRSTUVWXYZabdefghkmnpqrt23456789'; let code = '', tries = 0;
+function paint() {
+  const g = $('k').getContext('2d'), W = 860, H = 330, R = (a, b) => a + Math.random() * (b - a), col = () => rnd(['#26287e', '#46288c', '#1e4696', '#642878']);
+  code = Array.from({ length: 8 }, () => rnd(AB)).join(''); g.fillStyle = '#faf6f8'; g.fillRect(0, 0, W, H);
+  const put = (ch, X, Y, s) => { g.save(); g.translate(X, Y); g.rotate(R(-.7, .7)); g.transform(1, R(-.3, .3), R(-.5, .5), 1, 0, 0); g.font = `900 ${s}px ${rnd(['Georgia', 'Impact', 'Arial Black', 'Times New Roman'])}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 2.5; g.strokeStyle = col(); g.strokeText(ch, 0, 0); g.restore(); };
+  for (let i = 0; i < 26; i++) put(rnd(AB), R(0, W), R(0, H), R(50, 150)); [...code].forEach((q, i) => put(q, 85 + i * 98, H / 2 + R(-50, 50), R(140, 190)));
+  for (let i = 0; i < 22; i++) { const a = R(10, 80), b = R(40, 150), p = R(0, 6), y = R(0, H); g.beginPath(); for (let X = 0; X <= W; X += 5) g.lineTo(X, y + a * Math.sin(X / b + p)); g.lineWidth = R(1.5, 3.5); g.strokeStyle = col(); g.stroke(); }
+  for (let i = 0; i < 2500; i++) { g.fillStyle = rnd(['#26287e', '#faf6f8']); g.fillRect(R(0, W), R(0, H), 2, 2); }
+}
+function cap() { show('cap'); paint(); $('ki').focus(); }
+$('ki').onkeydown = e => { if (e.key === 'Enter') $('kb').click(); };
+$('kb').onclick = async () => {
+  const v = $('ki').value.trim(); if (!v) { $('km').textContent = 'Puste pole też jest odpowiedzią. Złą.'; return; }
+  if (v.length > 8) { $('kb').disabled = $('ki').disabled = true; for (let i = 10; i > 0; i--) { $('km').textContent = `Wpisano ${v.length} znaków, a miało być 8. Blokada na ${i} s.`; await wait(1); } $('kb').disabled = $('ki').disabled = false; $('ki').value = ''; $('km').textContent = 'Umiesz liczyć do ośmiu? Sprawdźmy.'; return; }
+  const n = [...code].filter((q, i) => q === v[i]).length; $('ks').textContent = n + '/8'; tries++;
+  if (n === 8 || tries >= 6) { $('kb').disabled = true; $('km').textContent = n === 8 ? '8/8?! Podejrzane. Przepuszczam, ale mam Cię na oku.' : 'Szkoda na to patrzeć. Przepuszczam z litości.'; await wait(4); show('aud'); return; }
+  $('km').textContent = rnd(['Źle. Rysuję nową, łatwiejszą.', 'Moja babcia miała lepszy wynik.', 'Prawie! Czyli wcale.', 'Boty radzą sobie lepiej.']) + ` Prawidłowo było: ${code}`; $('ki').value = ''; paint();
+};
+
+/* nagranie: chinski syntezator systemowy, w trzech tempach; bez niego robocie gadanie */
+const SAY = [['欢迎来到下载页面', .55, .3], ['请再等一下', 1.9, 2], ['恭喜你，快要成功了', .8, 1.3]]; let at = 0;
+function robot() { const a = new AudioContext(); let t = a.currentTime + .1; for (let i = 0; i < 34; i++) { const o = a.createOscillator(), f = a.createBiquadFilter(), g = a.createGain(), d = i > 12 && i < 24 ? .07 : .2; o.type = 'sawtooth'; o.frequency.setValueAtTime(rnd([90, 130, 180, 320]), t); o.frequency.linearRampToValueAtTime(rnd([80, 150, 260, 400]), t + d); f.type = 'bandpass'; f.frequency.value = rnd([500, 900, 1500, 2300]); f.Q.value = 5; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.7, t + .02); g.gain.linearRampToValueAtTime(0, t + d); o.connect(f); f.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d); t += d + .02; } }
+$('ap').onclick = async () => {
+  want = false; if (sp) sp.pause(); const zh = window.speechSynthesis && speechSynthesis.getVoices().find(v => /^zh/i.test(v.lang));
+  if (zh) { speechSynthesis.cancel(); SAY.forEach(([s, r, p]) => { const u = new SpeechSynthesisUtterance(s); u.voice = zh; u.lang = zh.lang; u.rate = r; u.pitch = p; speechSynthesis.speak(u); }); $('zh').textContent = 'Nagranie po chińsku mówiło: „Witamy na stronie pobierania. Proszę jeszcze chwilę poczekać. Gratulacje, już prawie koniec”.'; } else robot();
+  $('ap').disabled = true; for (let i = 10; i > 0; i--) { $('ap').textContent = `Powtórka za ${i} s`; await wait(1); } $('ap').disabled = false; $('ap').textContent = 'Odtwórz jeszcze raz'; if (sp) { want = true; last = Date.now(); sp.resume(); }
+};
+if (window.speechSynthesis) speechSynthesis.getVoices();
+$('ab').onclick = async () => {
+  const v = $('ai').value; if (!v.trim()) { $('am').textContent = 'Cisza to nie odpowiedź.'; return; }
+  const n = SAY.filter(q => v.includes(q[0].slice(0, 3))).length; $('as').textContent = n + '/3'; at++;
+  if (n === 3 || at >= 4) { $('ab').disabled = true; $('am').textContent = n === 3 ? 'Imponujące. Nikt tego nie przewidział.' : 'Dobra, wystarczy. Uszy mnie bolą od Twoich odpowiedzi.'; await wait(4); slide(); return; }
+  $('am').textContent = rnd(['Nie. Posłuchaj jeszcze raz.', 'Nawet nie blisko.', 'To brzmiało zupełnie inaczej.']); $('ai').value = '';
+};
+
+/* uciekajacy suwak */
+let goal = 0, st = 0, tm = 0;
+function slide() { show('sli'); goal = 1000 + Math.floor(Math.random() * 5500); $('sh').textContent = `Ustaw dokładnie ${goal} FPS`; tm = setInterval(() => { $('sr').value = +$('sr').value + Math.round((Math.random() - .5) * 420); $('sv').textContent = $('sr').value; }, 260); }
+$('sr').oninput = () => $('sv').textContent = $('sr').value;
+$('sb').onclick = async () => { const d = Math.abs(+$('sr').value - goal); st++; if (d <= 40 || st >= 8) { clearInterval(tm); $('sb').disabled = true; $('sm').textContent = d <= 40 ? 'Uznajmy, że równo.' : 'Widzę, że się starasz. Zaliczone.'; await wait(3); show('bot'); return; } $('sm').textContent = `Pomyłka o ${d} FPS. Prób do litości: ${8 - st}.`; };
+
+/* uciekajace pole */
+let esc = 0; const lab = document.querySelector('#run label');
+const flee = e => { if (esc >= 14) return; e.preventDefault(); esc++; const b = $('run'); lab.style.left = Math.random() * Math.max(0, b.clientWidth - lab.offsetWidth) + 'px'; lab.style.top = Math.random() * (b.clientHeight - lab.offsetHeight) + 'px'; $('bm').textContent = esc < 14 ? `Uciekło ${esc} razy.` : 'Pole się zmęczyło. Teraz!'; };
+lab.addEventListener('pointerenter', flee); lab.addEventListener('pointerdown', flee);
+$('chk').onchange = async () => { if (esc < 14) { $('chk').checked = false; flee(new Event('x')); return; } $('chk').disabled = true; $('bm').textContent = 'Brawo. W nagrodę jeszcze jedna reklama.'; await wait(3); await ad('ad', 'Druga reklama, bo pierwsza się podobała.'); load(); };
+
+/* minuta czekania */
+async function load() {
+  show('dl'); const T = ['Rozgrzewam serwer…', 'Szukam Twojego pliku pod łóżkiem…', 'Dokręcam FPS-y…', 'Liczę do 7000…', 'Kot wszedł na kabel…', 'Już prawie, serio…'];
+  for (let s = 0; s <= 60; s++) { const p = s < 40 ? s * 2.475 : s < 46 ? 99 : s < 58 ? 12 + (s - 46) * 7.2 : 100; $('dp').textContent = Math.floor(p) + '%'; $('di').style.width = p + '%'; $('dm').textContent = s >= 46 && s < 50 ? 'Ups. Zaczynamy prawie od nowa.' : T[Math.floor(s / 7) % T.length]; await wait(1); }
+  const m = Math.round((Date.now() - start) / 1000); $('et').textContent = `Straciłeś lub straciłaś na to ${Math.floor(m / 60)} min ${m % 60} s życia.`; show('end');
+}
+}</script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+</body></html>
